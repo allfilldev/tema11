@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Diamond } from '@/components/Diamond';
@@ -11,20 +12,20 @@ export function Hero() {
   const feat = products[0];
   return (
     <section className="relative flex min-h-[760px] flex-col overflow-hidden sm:min-h-[820px]">
-      <Image src="/images/hero.webp" alt="" fill priority sizes="100vw" className="object-cover object-[70%_center]" />
+      <Image src="/images/hero.webp" alt="" fill priority sizes="100vw" className="hero-zoom object-cover object-[70%_center]" />
       <div className="relative container-page flex flex-1 flex-wrap items-end justify-between gap-8 pt-36 pb-14">
         <div className="max-w-2xl flex-[1_1_520px]">
-          <p className="kicker mb-5 flex items-center gap-2.5"><Diamond full />Koleksi Musim Ini</p>
+          <p className="hero-in kicker mb-5 flex items-center gap-2.5"><Diamond full />Koleksi Musim Ini</p>
           <h1 className="display text-[52px] leading-[0.98] sm:text-7xl lg:text-[104px]">
             Seni memberi, <em className="text-gold-deep">dikurasi</em> dengan hati.
           </h1>
-          <p className="mt-6 mb-9 max-w-md text-base text-ink-2">Hampers dan hadiah premium untuk momen yang layak dikenang. Dirangkai tangan, dikirim dengan sarung tangan putih.</p>
-          <div className="flex flex-wrap gap-3">
-            <Link href="/koleksi" className="btn btn-gold">Jelajahi Koleksi</Link>
+          <p style={{ '--d': 2 } as CSSProperties} className="hero-in mt-6 mb-9 max-w-md text-base text-ink-2">Hampers dan hadiah premium untuk momen yang layak dikenang. Dirangkai tangan, dikirim dengan sarung tangan putih.</p>
+          <div style={{ '--d': 3 } as CSSProperties} className="hero-in flex flex-wrap gap-3">
+            <Link href="/koleksi" className="btn btn-gold press">Jelajahi Koleksi</Link>
             <Link href="/bespoke" className="btn glass hover:bg-white/80">Rancang Hampers</Link>
           </div>
         </div>
-        <Link href={`/produk/${feat.slug}`} className="glass flex flex-[0_1_340px] items-center gap-4 rounded-3xl border-gold/75 p-3.5">
+        <Link href={`/produk/${feat.slug}`} style={{ '--d': 4 } as CSSProperties} className="hero-in glass flex flex-[0_1_340px] items-center gap-4 rounded-3xl border-gold/75 p-3.5">
           <Image src={feat.images[0]} alt={feat.name} width={96} height={96} className="size-24 shrink-0 rounded-2xl object-cover" />
           <span className="min-w-0 flex-1">
             <span className="kicker block text-[11px] tracking-[0.22em]">{feat.tag}</span>
@@ -41,7 +42,7 @@ export function Hero() {
 export function PerkBand() {
   return (
     <section className="bg-gold">
-      <ul className="container-page grid grid-cols-2 gap-x-4 gap-y-3 py-5 text-[13px] font-semibold tracking-[0.04em] lg:grid-cols-4">
+      <ul data-reveal-stagger="" className="container-page grid grid-cols-2 gap-x-4 gap-y-3 py-5 text-[13px] font-semibold tracking-[0.04em] lg:grid-cols-4">
         {perks.map((p) => (
           <li key={p} className="flex items-center justify-center gap-2.5 text-center"><Diamond className="shrink-0" />{p}</li>
         ))}
@@ -56,9 +57,9 @@ export function Signature() {
       <div className="mb-12 text-center">
         <p className="kicker mb-2.5">Signature</p>
         <span className="mx-auto mb-4 block h-0.5 w-12 bg-gold" />
-        <h2 className="display text-[40px] sm:text-[58px]">Koleksi Pilihan</h2>
+        <h2 data-reveal="" className="display text-[40px] sm:text-[58px]">Koleksi Pilihan</h2>
       </div>
-      <div className="grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 lg:grid-cols-4">
+      <div data-reveal-stagger="" className="grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 lg:grid-cols-4">
         {products.filter((p) => p.featured).map((p) => <ProductCard key={p.slug} product={p} />)}
       </div>
       <div className="mt-12 text-center">
@@ -75,11 +76,11 @@ export function Moments() {
         <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="kicker mb-2.5">Untuk Setiap Momen</p>
-            <h2 className="display text-[40px] sm:text-[58px]">Belanja berdasarkan momen</h2>
+            <h2 data-reveal="" className="display text-[40px] sm:text-[58px]">Belanja berdasarkan momen</h2>
           </div>
           <p className="max-w-sm text-ink-2">Setiap momen punya kurasi sendiri, dari kotak hingga warna pita.</p>
         </div>
-        <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+        <div data-reveal-stagger="" className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
           {moments.map((m) => (
             <Link key={m.id} href={`/koleksi?momen=${m.id}`} className="group relative flex aspect-[3/4] items-end overflow-hidden rounded-3xl p-2.5 sm:p-3.5">
               <Image src={m.image} alt="" fill sizes="(min-width: 1024px) 25vw, 50vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
@@ -105,9 +106,9 @@ export function BespokeTeaser() {
       <div className="relative container-page py-20 sm:py-32">
         <div className="glass max-w-xl rounded-[32px] p-7 sm:p-12">
           <p className="kicker mb-3">Layanan Bespoke</p>
-          <h2 className="display mb-4 text-4xl sm:text-[52px]">Rancang hampers Anda sendiri.</h2>
+          <h2 data-reveal="" className="display mb-4 text-4xl sm:text-[52px]">Rancang hampers Anda sendiri.</h2>
           <p className="mb-7 text-ink-2">Pilih kotak, isi, dan sentuhan akhirnya. Kurator kami membantu hingga hadiah tiba di tangan penerima.</p>
-          <ol className="mb-8 space-y-2.5">
+          <ol data-reveal-stagger="" className="mb-8 space-y-2.5">
             {bespokeSteps.map((s) => (
               <li key={s.no} className="flex items-center gap-4 rounded-2xl border border-white/95 bg-white/70 px-4 py-3.5">
                 <span className="display inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-gold text-xl font-semibold">{s.no}</span>
@@ -134,9 +135,9 @@ export function Craft() {
       </div>
       <div className="min-w-0 flex-[1_1_400px]">
         <p className="kicker mb-3">Keahlian</p>
-        <h2 className="display mb-4 text-4xl sm:text-[52px]">Dirangkai tangan di studio kami.</h2>
+        <h2 data-reveal="" className="display mb-4 text-4xl sm:text-[52px]">Dirangkai tangan di studio kami.</h2>
         <p className="mb-8 text-ink-2">Kotak kayu berlapis kain, pita sutra, dan isi yang kami pilih langsung dari perajin lokal.</p>
-        <div className="grid gap-3 sm:grid-cols-3">
+        <div data-reveal-stagger="" className="grid gap-3 sm:grid-cols-3">
           {crafts.map((c) => (
             <div key={c.title} className="rounded-[18px] border border-line border-t-[3px] border-t-gold bg-white p-4.5">
               <Diamond full size={18} className="text-gold-2" />
@@ -158,7 +159,7 @@ export function CorporateBand() {
         <div className="relative flex justify-center px-4 py-18 sm:py-30">
           <div className="glass max-w-3xl rounded-[32px] p-7 text-center sm:p-13">
             <p className="kicker mb-3">Corporate Concierge</p>
-            <h2 className="display mb-4 text-[34px] sm:text-[52px]">Hadiah untuk klien terpenting Anda, dengan identitas brand Anda.</h2>
+            <h2 data-reveal="" className="display mb-4 text-[34px] sm:text-[52px]">Hadiah untuk klien terpenting Anda, dengan identitas brand Anda.</h2>
             <p className="mx-auto mb-8 max-w-md text-ink-2">Kotak berembos logo, kurasi isi sesuai budget, dan pengiriman ke ratusan alamat dengan laporan per penerima.</p>
             <Link href="/corporate" className="btn btn-gold">Jadwalkan Konsultasi</Link>
           </div>

@@ -8,7 +8,7 @@ export function PageHero({ kicker, title, text, image, crumbs }: { kicker: strin
   return (
     <section className="relative overflow-hidden px-3 pt-3 sm:px-6 sm:pt-5">
       <div className="relative mx-auto max-w-[86rem] overflow-hidden rounded-[32px]">
-        <Image src={image} alt="" fill priority sizes="100vw" className="object-cover" />
+        <Image src={image} alt="" fill priority sizes="100vw" className="hero-zoom object-cover" />
         <div className="relative flex min-h-[420px] items-end px-4 pt-32 pb-8 sm:px-10 sm:pb-10">
           <div className="glass max-w-xl rounded-[28px] p-6 sm:p-9">
             <nav aria-label="Breadcrumb" className="mb-4 flex flex-wrap gap-1.5 text-xs text-muted">

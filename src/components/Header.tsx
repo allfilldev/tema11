@@ -60,7 +60,7 @@ export function Header() {
             </Link>
             <button type="button" onClick={() => setDrawerOpen(true)} aria-label={`${ready ? count : 0} item di tas belanja`} className="relative inline-flex size-11 items-center justify-center rounded-full bg-gold text-ink transition-colors hover:bg-gold-2">
               <Icon name="bag" size={17} stroke={1.5} />
-              {ready && count > 0 && <span className="absolute -top-0.5 -right-0.5 inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-ink px-1 text-[10px] text-white">{count}</span>}
+              {ready && count > 0 && <span key={count} className="cart-bump absolute -top-0.5 -right-0.5 inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-ink px-1 text-[10px] text-white">{count}</span>}
             </button>
           </div>
         </header>
